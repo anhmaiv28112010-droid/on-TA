@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập & Thi Thử Tiếng Anh 11 - Cuối HK1</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --indigo: #4f46e5;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mode-tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* CARDS & CONTROLS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pill-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .pill-green { background: var(--success-bg); color: var(--success); }
+    .pill-red { background: var(--danger-bg); color: var(--danger); }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { background: #047857; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    .select-box:focus {
+      border-color: var(--primary);
+    }
+
+    /* TWO COLUMN WORKSPACE */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-desktop {
+        display: none;
+      }
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* QUESTION CARD */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .badge-test { background: #e0e7ff; color: #3730a3; }
+    .badge-type { background: #f1f5f9; color: #334155; }
+    .badge-num { background: var(--primary); color: #fff; }
+
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+
+    .passage-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .blank-tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .context-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    /* OPTIONS */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #9f1239;
+    }
+
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+    /* WRITING INPUT */
+    .writing-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .writing-hint {
+      font-size: 13px;
+      color: var(--indigo);
+      font-weight: 600;
+      background: #eef2ff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .writing-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .writing-input:focus {
+      border-color: var(--primary);
+    }
+
+    .writing-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .writing-input.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* EXPLANATION BOX */
+    .exp-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      font-size: 13px;
+      color: #14532d;
+    }
+
+    .exp-box.is-wrong {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #881337;
+    }
+
+    .exp-ans {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* SIDEBAR PALETTE */
+    .sidebar-desktop {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .palette-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 65vh;
+      overflow-y: auto;
+    }
+
+    .pal-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .pal-btn.done { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+    .pal-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
+    .pal-btn.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* EXAM INTRO & RESULT */
+    .exam-intro {
+      max-width: 640px;
+      margin: 20px auto;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .exam-structure {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+      text-align: left;
+    }
+
+    .struct-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .struct-label { font-size: 12px; color: var(--text-muted); }
+    .struct-val { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+    .exam-sticky-bar {
+      position: sticky;
+      top: 60px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-pill {
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    /* RESULT BANNER (TOTAL CORRECT FOCUS) */
+    .result-banner {
+      background: var(--surface);
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .score-hero {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .score-hero-num {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-hero-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+      margin-bottom: 3px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .bd-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* MOBILE FLOATING BUTTON */
+    .fab-palette {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .fab-palette {
+        display: inline-flex;
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 35;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 11px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        cursor: pointer;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">E11</div>
+        <div>
+          <div class="brand-title">Tiếng Anh 11 • Ôn Tập Cuối HK1</div>
+          <div class="brand-sub">Trọn bộ 115 câu chuẩn đề cương (Q6–15, Q21–28, Q41–45)</div>
+        </div>
+      </div>
+
+      <div class="mode-tabs">
+        <button id="btn-mode-practice" class="mode-btn active" onclick="switchMode('practice')">
+          Ôn tập (115 câu)
+        </button>
+        <button id="btn-mode-exam" class="mode-btn" onclick="switchMode('exam')">
+          Thi thử (23 câu)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= PRACTICE VIEW ================= -->
+    <section id="practice-view">
+      <div class="card">
+        <div class="stats-bar">
+          <div class="pills">
+            <span class="pill pill-blue">Đã làm: <strong id="p-done">0</strong>/115</span>
+            <span class="pill pill-green">Đúng: <strong id="p-correct">0</strong></span>
+            <span class="pill pill-red">Sai: <strong id="p-wrong">0</strong></span>
+          </div>
+          <div class="controls-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="instant-check" checked onchange="renderPractice()" />
+              <span>Hiện đáp án ngay khi chọn</span>
+            </label>
+            <button class="btn btn-danger-soft" onclick="askResetPractice()">Đặt lại tiến độ</button>
+          </div>
+        </div>
+
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label for="f-test">Lọc theo đề thực hành</label>
+            <select id="f-test" class="select-box" onchange="renderPractice()">
+              <option value="all">Tất cả 5 đề (115 câu)</option>
+              <option value="1">Practice Test 1 (23 câu)</option>
+              <option value="2">Practice Test 2 (23 câu)</option>
+              <option value="3">Practice Test 3 (23 câu)</option>
+              <option value="4">Practice Test 4 (23 câu)</option>
+              <option value="5">Practice Test 5 (23 câu)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="f-type">Lọc theo dạng bài</label>
+            <select id="f-type" class="select-box" onchange="renderPractice()">
+              <option value="all">Tất cả các dạng bài</option>
+              <option value="grammar">Grammar & Vocabulary (Q6–15)</option>
+              <option value="arrangement">Arrangement / Reorder (Q21–23)</option>
+              <option value="cloze">Cloze Reading - Đọc điền từ (Q24–28)</option>
+              <option value="writing">Writing - Tự luận viết câu (Q41–45)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="f-status">Trạng thái làm bài</label>
+            <select id="f-status" class="select-box" onchange="renderPractice()">
+              <option value="all">Tất cả câu hỏi</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="correct">Đã làm đúng</option>
+              <option value="wrong">Đã làm sai</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div id="practice-list" class="questions-list"></div>
+
+        <aside class="sidebar-desktop">
+          <div class="palette-title">
+            <span>Bảng câu hỏi (<span id="pal-total">115</span>)</span>
+            <span style="font-size:11px;color:var(--text-muted)">Bấm để nhảy câu</span>
+          </div>
+          <div id="practice-palette" class="palette-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= EXAM VIEW ================= -->
+    <section id="exam-view" class="hidden">
+
+      <!-- Intro Screen -->
+      <div id="exam-intro" class="card exam-intro">
+        <span class="badge badge-test" style="font-size:12px;padding:5px 12px;">ĐỀ THI THỬ CHUẨN CẤU TRÚC</span>
+        <h2 style="font-size:22px;font-weight:800;margin-top:10px;">Kiểm Tra Thử Tiếng Anh 11 - HK1</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">
+          Đề thi gồm <strong>23 câu hỏi</strong> bốc ngẫu nhiên từ ngân hàng 115 câu theo đúng cấu trúc đề cương. Kết quả chấm theo <strong>tổng số câu làm đúng</strong>.
+        </p>
+
+        <div class="exam-structure">
+          <div class="struct-item">
+            <div class="struct-label">Grammar & Vocabulary</div>
+            <div class="struct-val">10 câu ngẫu nhiên</div>
+          </div>
+          <div class="struct-item">
+            <div class="struct-label">Arrangement (Sắp xếp)</div>
+            <div class="struct-val">3 câu ngẫu nhiên</div>
+          </div>
+          <div class="struct-item">
+            <div class="struct-label">Cloze Reading (Đọc điền)</div>
+            <div class="struct-val">1 đoạn văn (5 câu 24–28)</div>
+          </div>
+          <div class="struct-item">
+            <div class="struct-label">Writing (Viết lại câu)</div>
+            <div class="struct-val">5 câu tự luận</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="padding:12px 26px;font-size:15px;" onclick="startExam()">
+          Bắt đầu làm bài (45 phút)
+        </button>
+      </div>
+
+      <!-- Active Exam Workspace -->
+      <div id="exam-active" class="hidden">
+        <div class="exam-sticky-bar">
+          <div class="controls-row">
+            <div class="timer-pill">⏱ <span id="exam-timer">45:00</span></div>
+            <div style="font-size:14px;font-weight:600;">
+              Đã trả lời: <span id="exam-done-count" style="color:var(--primary);font-weight:800;">0</span>/23 câu
+            </div>
+          </div>
+          <div class="controls-row">
+            <button id="btn-submit-exam" class="btn btn-success" onclick="askSubmitExam()">Nộp bài & Xem số câu đúng</button>
+            <button id="btn-restart-exam" class="btn btn-primary hidden" onclick="startExam()">Tạo đề thi mới</button>
+          </div>
+        </div>
+
+        <!-- Result Banner -->
+        <div id="exam-result" class="result-banner hidden" style="margin-top:16px;">
+          <div class="result-top">
+            <div>
+              <span class="badge" style="background:var(--success-bg);color:var(--success);">KẾT QUẢ BÀI THI THỬ</span>
+              <h3 style="font-size:20px;font-weight:800;margin-top:6px;">Tổng kết số câu làm đúng</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-top:2px;">
+                Thời gian hoàn thành: <strong id="res-time">00:00</strong> • Xem lại chi tiết đáp án từng câu ở bên dưới
+              </p>
+            </div>
+            <div class="score-hero">
+              <div>
+                <div class="score-hero-sub">Tổng số câu đúng</div>
+                <div class="score-hero-num"><span id="res-correct">0</span> / 23 câu</div>
+              </div>
+              <div style="width:1px;height:36px;background:rgba(255,255,255,0.28);"></div>
+              <div>
+                <div class="score-hero-sub">Tỷ lệ đúng</div>
+                <div class="score-hero-num" id="res-percent">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="bd-card">
+              <div class="struct-label">Grammar & Vocab</div>
+              <div class="struct-val" id="bd-grammar">0 / 10 câu đúng</div>
+            </div>
+            <div class="bd-card">
+              <div class="struct-label">Arrangement</div>
+              <div class="struct-val" id="bd-arrangement">0 / 3 câu đúng</div>
+            </div>
+            <div class="bd-card">
+              <div class="struct-label">Cloze Reading</div>
+              <div class="struct-val" id="bd-cloze">0 / 5 câu đúng</div>
+            </div>
+            <div class="bd-card">
+              <div class="struct-label">Writing (Tự luận)</div>
+              <div class="struct-val" id="bd-writing">0 / 5 câu đúng</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <div id="exam-list" class="questions-list"></div>
+
+          <aside class="sidebar-desktop">
+            <div class="palette-title">
+              <span>Danh sách 23 câu thi</span>
+            </div>
+            <div id="exam-palette" class="palette-grid"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE FLOATING BUTTON -->
+  <button class="fab-palette" onclick="openMobilePalette()">☰ Bảng câu hỏi</button>
+
+  <!-- MOBILE PALETTE MODAL -->
+  <div id="mobile-pal-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeMobilePalette()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:15px;">Chọn nhanh câu hỏi</strong>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeMobilePalette()">✕</button>
+      </div>
+      <div id="mobile-palette-grid" class="palette-grid" style="max-height:55vh;"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DIALOG MODAL -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="cm-title" style="font-size:16px;font-weight:700;">Xác nhận</h3>
+      <p id="cm-msg" style="font-size:14px;color:var(--text-muted);margin-top:8px;"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeConfirmModal()">Hủy</button>
+        <button id="cm-ok" class="btn btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 5 ĐOẠN VĂN CLOZE READING (CÂU 24 -> 28 CỦA 5 ĐỀ)
+    // =========================================================================
+    const PASSAGES = {
+      1: {
+        title: "ASEAN Disaster Response and Viet Nam's Role",
+        html: `Across Southeast Asia, storms, floods, landslides, and droughts can damage homes, schools, farms, and roads within hours. In ASEAN, cooperation on disaster response <span class="blank-tag">(24) ______</span>. Viet Nam, a country often affected by typhoons and flooding, has joined regional training, early-warning work, and meetings on emergency coordination. Instead of waiting until communities are already in danger, officials share risk information so local teams can prepare earlier.<br><br>
+        When a disaster happens, quick action depends on more than sending food or medicine. ASEAN countries have developed emergency coordination systems <span class="blank-tag">(25) ______</span>. These systems help Viet Nam and other member countries map shelters, check evacuation routes, and warn vulnerable communities. <span class="blank-tag">(26) ______</span>, local teams can respond more quickly and reduce confusion during the first hours after a storm. These efforts also show that regional support begins long before rescue teams arrive.<br><br>
+        Disaster response still faces many difficulties. <span class="blank-tag">(27) ______</span>, which makes it harder for help to reach isolated villages on time. To improve this, ASEAN countries share data, train volunteers, and strengthen regional disaster-management systems. <span class="blank-tag">(28) ______</span>.`
+      },
+      2: {
+        title: "Planning Future Cities",
+        html: `As the world's population continues to grow, many countries are planning new cities to meet future needs. Building a new city is not simply about constructing more buildings. It also requires careful planning so that people can enjoy a better quality of life. Before choosing a location, experts usually study many factors, including transportation, water supplies and the natural environment, <span class="blank-tag">(24) ______</span>.<br><br>
+        Once a suitable site has been selected, city planners begin to develop a master plan. Instead of allowing the city to grow without control, they decide where homes, schools, businesses and parks should be built. This makes it easier to provide public services and create a balanced community, <span class="blank-tag">(25) ______</span>.<br><br>
+        Future cities are also expected to become greener. More public parks, cleaner energy and better public transport can reduce pollution while improving people's daily lives. For this reason, many modern plans try to protect natural areas, <span class="blank-tag">(26) ______</span>.<br><br>
+        However, successful cities are not created by good buildings alone. They also depend on careful decisions that consider both today's needs and future challenges. Without long-term planning, <span class="blank-tag">(27) ______</span>.<br><br>
+        As technology continues to develop, cities of the future will become smarter and more connected. Even so, the main goal will remain the same: creating places where people can live, work and enjoy a better life, <span class="blank-tag">(28) ______</span>.`
+      },
+      3: {
+        title: "Future Cities: Challenges and Opportunities",
+        html: `Modern cities are changing quickly because of growing populations, environmental problems, and new technologies. City planners want to create smart cities that use real time data, automation, and connected transportation systems to save energy. However, to successfully use these new ideas, <span class="blank-tag">(24) ______</span> we need more than just money and advanced technology.<br><br>
+        A major concern is how people interact with technology in public spaces. Systems that monitor traffic, check air quality, and control energy use are already being tested, but <span class="blank-tag">(25) ______</span>. In places where people don't fully trust their local governments, citizens might refuse to use new technologies they don't understand.<br><br>
+        Architects are now working with technology experts and environmental engineers to design greener cities. <span class="blank-tag">(26) ______</span>, they can create buildings that automatically adjust to weather changes and reduce energy waste. Cities that encourage this kind of teamwork will probably become leaders in sustainable development.<br><br>
+        Another important change is happening in transportation. As fewer people choose to own private cars, cities are testing self-driving buses and expanding electric bike-sharing programs. In several major cities, these projects <span class="blank-tag">(27) ______</span>.<br><br>
+        <span class="blank-tag">(28) ______</span>. Solving these problems requires both technical skills and careful consideration of how changes will affect all community members equally.`
+      },
+      4: {
+        title: "Global Warming and Climate Action",
+        html: `Global warming is one of the most urgent environmental issues facing humanity today. Because factories and vehicles burn massive amounts of coal and oil every day, <span class="blank-tag">(24) ______</span>. These gases trap heat in the Earth's atmosphere, leading to a steady rise in global temperatures.<br><br>
+        Another major contributor to climate change is deforestation, <span class="blank-tag">(25) ______</span>. When large areas of forest are cleared for agriculture or urban expansion, the carbon stored in trees is released back into the air, making the situation even worse.<br><br>
+        The consequences of rising temperatures are already visible around the world. Polar ice caps are melting at an alarming rate, <span class="blank-tag">(26) ______</span>. Extreme weather events, such as prolonged droughts, heatwaves, and severe floods, are also becoming more frequent and destructive.<br><br>
+        Fortunately, there are still practical ways to slow down this process. Governments are investing heavily in renewable energy sources such as solar and wind power to replace fossil fuels. <span class="blank-tag">(27) ______</span>. Simple habits like using public transport, reducing plastic waste, and saving electricity can make a meaningful difference when practiced collectively.<br><br>
+        Addressing climate change requires long-term commitment from every nation and community. <span class="blank-tag">(28) ______</span>.`
+      },
+      5: {
+        title: "Modern Eating Habits and Healthy Diets",
+        html: `Modern life has changed the way people eat. Because many people are busy, fast foods such as hamburgers, French fries and soft drinks have become popular, <span class="blank-tag">(24) ______</span>. Although these meals are convenient, eating them too often may lead to health problems.<br><br>
+        Today, more people are paying attention to their diets. They choose to eat more poultry, fish, fruits and vegetables instead of foods high in fat and sugar. Experts believe that healthy eating is not about avoiding every favourite food, <span class="blank-tag">(25) ______</span>.<br><br>
+        Another positive change is that many families are cooking more meals at home. Traditional meals usually include fresh ingredients and a wider variety of vegetables. Home cooking also allows people to control what goes into their food, <span class="blank-tag">(26) ______</span>.<br><br>
+        Healthy eating is becoming more common as schools, restaurants and families encourage better food choices. As more healthy meals become available, <span class="blank-tag">(27) ______</span>.<br><br>
+        In the end, good health comes from small daily habits. By choosing healthier foods and keeping a balanced diet, <span class="blank-tag">(28) ______</span>.`
+      }
+    };
+
+    // =========================================================================
+    // 2. NGÂN HÀNG 115 CÂU HỎI CHUẨN XÁC TỪ PDF (5 ĐỀ x 23 CÂU)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== PRACTICE TEST 1 (23 CÂU) ====================
+      { id: "T1_Q6", test: 1, qNum: 6, type: "grammar",
+        question: "Yesterday, my brother ______ too much junk food and had a terrible headache afterward.",
+        options: ["has eaten", "ate", "eats", "has been eating"], answer: 1,
+        explanation: "Dấu hiệu 'Yesterday' và động từ song song 'had' chia thì quá khứ đơn → 'ate'." },
+      { id: "T1_Q7", test: 1, qNum: 7, type: "grammar",
+        question: "You ______ respect family rules if you want your parents to trust you more.",
+        options: ["could", "shall", "must", "can"], answer: 2,
+        explanation: "'must' diễn tả sự cần thiết, nghĩa vụ bắt buộc phải tôn trọng nội quy gia đình." },
+      { id: "T1_Q8", test: 1, qNum: 8, type: "grammar",
+        question: "The engineer ______ the water carefully right now to check whether it is polluted.",
+        options: ["smells", "is smelling", "is smelled", "smells like"], answer: 1,
+        explanation: "Động từ 'smell' mang nghĩa hành động 'đang ngửi để kiểm tra' (có 'right now') dùng thì hiện tại tiếp diễn → 'is smelling'." },
+      { id: "T1_Q9", test: 1, qNum: 9, type: "grammar",
+        question: "Before the parade, students finished ______ lanterns and checking safety signs near the main gate.",
+        options: ["decorate", "to decorate", "decorated", "decorating"], answer: 3,
+        explanation: "Cấu trúc 'finish + V-ing' và song song với 'checking' → 'decorating'." },
+      { id: "T1_Q10", test: 1, qNum: 10, type: "grammar",
+        question: "The fertilizer ______ from cafeteria scraps will nourish the vegetable beds.",
+        options: ["producing", "produce", "produced", "having produced"], answer: 2,
+        explanation: "Rút gọn mệnh đề quan hệ bị động (phân bón được sản xuất từ thức ăn thừa) dùng quá khứ phân từ V3/ed → 'produced'." },
+      { id: "T1_Q11", test: 1, qNum: 11, type: "grammar",
+        question: "Over the past decade, many people have realized the importance of maintaining their overall ______.",
+        options: ["fitness", "ingredient", "treatment", "expectancy"], answer: 0,
+        explanation: "'overall fitness': thể lực / sức khỏe tổng thể." },
+      { id: "T1_Q12", test: 1, qNum: 12, type: "grammar",
+        question: "Many teenagers feel unheard at home when the ______ affects decisions about clothes, phones, and friendships.",
+        options: ["cultural identity", "economic pressure", "household routine", "generation gap"], answer: 3,
+        explanation: "'generation gap' (khoảng cách thế hệ) gây khác biệt quan điểm giữa cha mẹ và con cái." },
+      { id: "T1_Q13", test: 1, qNum: 13, type: "grammar",
+        question: "City planners believe that better ______ is essential to meet the needs of the growing population in smart cities.",
+        options: ["infrastructure", "appointment", "prescription", "refund"], answer: 0,
+        explanation: "'infrastructure' (cơ sở hạ tầng) cần được nâng cấp cho đô thị thông minh." },
+      { id: "T1_Q14", test: 1, qNum: 14, type: "grammar",
+        question: "Managing a mixed-nationality team helped Mai build ______ while solving problems under real event pressure.",
+        options: ["leadership skills", "cultural costumes", "travel documents", "digital tickets"], answer: 0,
+        explanation: "'leadership skills' (kỹ năng lãnh đạo) khi điều hành nhóm đa quốc tịch." },
+      { id: "T1_Q15", test: 1, qNum: 15, type: "grammar",
+        question: "The school website article emphasized that reducing coal use is critical to ensure the ______ of natural habitats.",
+        options: ["regulation", "preservation", "observation", "assessment"], answer: 1,
+        explanation: "'preservation' (sự bảo tồn) môi trường sống tự nhiên." },
+      { id: "T1_Q21", test: 1, qNum: 21, type: "arrangement",
+        question: "Indicate the best arrangement of utterances to make a cohesive and coherent exchange.",
+        context: "a. Emily: Build alumni networks, invite online mentoring, and connect them with start-ups needing regional experience.\nb. Jason: Our debate topic is overseas study, but calling it brain drain feels too negative.\nc. Jason: Good, the loss becomes a long-term investment, not just an empty seat.\nd. Emily: Show both sides: some graduates stay abroad, while others send ideas and contacts home.\ne. Jason: Fair, but how can Vietnam benefit if they do not return soon?",
+        options: ["b - a - e - d - c", "b - d - e - a - c", "e - d - b - a - c", "c - a - e - d - b"], answer: 1,
+        explanation: "Thứ tự: Jason mở chủ đề tranh luận (b) → Emily gợi ý nêu hai mặt (d) → Jason hỏi cách hưởng lợi nếu chưa về (e) → Emily nêu giải pháp (a) → Jason kết luận (c)." },
+      { id: "T1_Q22", test: 1, qNum: 22, type: "arrangement",
+        question: "Indicate the best arrangement of sentences to make a cohesive letter.",
+        context: "Dear Nam,\nI hope your exams are going well. I still remember your advice about making study notes.\na. The signal was still weak on rainy nights, so we recorded short lessons and sent voice notes when the video froze.\nb. This routine did not close every gap, but the younger students stopped seeing English as a city-only subject.\nc. Our university club began tutoring a rural class online every Wednesday evening.\nd. Many of them had smartphones, yet only one group could use a quiet room with a stable laptop.\ne. To handle that, we asked their teacher to open the library corner and let small teams share headphones.\nTake care,\nHang",
+        options: ["c - d - e - a - b", "d - c - e - b - a", "c - e - d - a - b", "a - d - c - b - c"], answer: 0,
+        explanation: "Thứ tự: Bắt đầu dạy online (c) → Khó khăn thiết bị (d) → Giải pháp mở thư viện (e) → Khó khăn mạng yếu ngày mưa (a) → Kết quả đạt được (b)." },
+      { id: "T1_Q23", test: 1, qNum: 23, type: "arrangement",
+        question: "Indicate the best arrangement of sentences to make a cohesive text.",
+        context: "a. A local software company invited applicants to solve a small customer problem before checking their certificates.\nb. Many students in the room had good degrees, yet they had never worked with real data or spoken to a client.\nc. This approach did not make university useless; it pushed the college to add projects, teamwork, and clearer feedback.\nd. At a job fair in Da Nang, one booth had a shorter queue than those at the well-known banks, but its test was harder.\ne. Two quiet candidates from a provincial college passed because they explained mistakes calmly and improved their design.",
+        options: ["d - b - c - e - a", "a - d - b - c - e", "d - a - b - e - c", "b - a - e - c - d"], answer: 2,
+        explanation: "Thứ tự: Bối cảnh ngày hội việc làm Đà Nẵng (d) → Cách tuyển dụng thực tế của công ty (a) → Thực trạng sinh viên thiếu trải nghiệm (b) → Hai ứng viên vượt qua (e) → Tác động tích cực tới trường học (c)." },
+      { id: "T1_Q24", test: 1, qNum: 24, type: "cloze", passageId: 1,
+        question: "Choose the option that best fits blank (24).",
+        options: ["have become increasingly important in recent years", "has become increasingly important in recent years", "has becoming increasingly important in recent years", "have becoming increasingly important in recent years"], answer: 1,
+        explanation: "Chủ ngữ chính 'cooperation' là danh từ không đếm được số ít + 'in recent years' → 'has become...'." },
+      { id: "T1_Q25", test: 1, qNum: 25, type: "cloze", passageId: 1,
+        question: "Choose the option that best fits blank (25).",
+        options: ["who help member countries prepare for natural disasters", "whose help member countries prepare for natural disasters", "which help member countries prepare for natural disasters", "where help member countries prepare for natural disasters"], answer: 2,
+        explanation: "Đại từ quan hệ thay thế cho danh từ chỉ vật số nhiều 'emergency coordination systems' → 'which'." },
+      { id: "T1_Q26", test: 1, qNum: 26, type: "cloze", passageId: 1,
+        question: "Choose the option that best fits blank (26).",
+        options: ["Providing with accurate information about possible dangers", "Provided with accurate information about possible dangers", "Having provide with accurate information about possible dangers", "To providing with accurate information about possible dangers"], answer: 1,
+        explanation: "Rút gọn mệnh đề trạng ngữ mang nghĩa bị động (Được cung cấp thông tin chính xác...) → 'Provided with...'." },
+      { id: "T1_Q27", test: 1, qNum: 27, type: "cloze", passageId: 1,
+        question: "Choose the option that best fits blank (27).",
+        options: ["Mountain roads may be blocked and mobile networks may fail after heavy rain", "Rescue teams can easily reach every village during severe storms", "Modern technology has completely prevented damage caused by floods", "All communities have enough equipment to deal with natural disasters"], answer: 0,
+        explanation: "Phù hợp mạch văn nêu khó khăn khiến cứu trợ khó tiếp cận các bản làng bị cô lập." },
+      { id: "T1_Q28", test: 1, qNum: 28, type: "cloze", passageId: 1,
+        question: "Choose the option that best fits blank (28).",
+        options: ["Each ASEAN country should deal with natural disasters without regional assistance.", "Emergency support is only necessary after serious damage has occurred.", "Modern technology can completely prevent natural disasters in Southeast Asia.", "Viet Nam's active participation shows that early preparation and regional cooperation can help protect lives."], answer: 3,
+        explanation: "Câu kết tổng kết vai trò tích cực của Việt Nam và hợp tác khu vực ASEAN." },
+      { id: "T1_Q41", test: 1, qNum: 41, type: "writing",
+        question: "Rewrite the following sentence without changing its meaning:\nMy brother has never tried a balanced diet before.",
+        hint: "Gợi ý bắt đầu bằng: This is the first time ...",
+        answers: ["This is the first time my brother has tried a balanced diet.", "This is the first time my brother has ever tried a balanced diet."],
+        displayAnswer: "This is the first time my brother has tried a balanced diet.",
+        explanation: "Cấu trúc: S + have/has + never + V3/ed + before = This is the first time + S + have/has + (ever) + V3/ed." },
+      { id: "T1_Q42", test: 1, qNum: 42, type: "writing",
+        question: "Rewrite the following sentence using the word in brackets:\nVisitors are not allowed to take photographs inside the museum. (mustn't)",
+        hint: "Gợi ý bắt đầu bằng: Visitors ...",
+        answers: ["Visitors mustn't take photographs inside the museum.", "Visitors must not take photographs inside the museum."],
+        displayAnswer: "Visitors mustn't take photographs inside the museum.",
+        explanation: "be not allowed to V = mustn't + V(nguyên mẫu)." },
+      { id: "T1_Q43", test: 1, qNum: 43, type: "writing",
+        question: "Rewrite the following sentence using a gerund as the subject:\nIt is essential to protect the environment for future generations.",
+        hint: "Dùng danh động từ (V-ing) làm chủ ngữ.",
+        answers: ["Protecting the environment for future generations is essential."],
+        displayAnswer: "Protecting the environment for future generations is essential.",
+        explanation: "Chuyển cụm động từ nguyên mẫu 'to protect...' thành danh động từ 'Protecting...' làm chủ ngữ." },
+      { id: "T1_Q44", test: 1, qNum: 44, type: "writing",
+        question: "Rewrite the following sentence using a present participle clause:\nMy sister was concerned about environmental pollution, so she joined a campaign to protect the environment.",
+        hint: "Dùng mệnh đề phân từ hiện tại (V-ing).",
+        answers: ["Being concerned about environmental pollution, my sister joined a campaign to protect the environment."],
+        displayAnswer: "Being concerned about environmental pollution, my sister joined a campaign to protect the environment.",
+        explanation: "Rút gọn mệnh đề nguyên nhân đồng chủ ngữ dùng phân từ hiện tại 'Being concerned...'." },
+      { id: "T1_Q45", test: 1, qNum: 45, type: "writing",
+        question: "Rewrite the following sentence using a past participle clause:\nThe local residents were affected by the flood, so they needed immediate help.",
+        hint: "Dùng mệnh đề phân từ quá khứ (V3/ed).",
+        answers: ["Affected by the flood, the local residents needed immediate help."],
+        displayAnswer: "Affected by the flood, the local residents needed immediate help.",
+        explanation: "Rút gọn mệnh đề bị động đồng chủ ngữ dùng quá khứ phân từ 'Affected by the flood...'." },
+
+      // ==================== PRACTICE TEST 2 (23 CÂU) ====================
+      { id: "T2_Q6", test: 2, qNum: 6, type: "grammar",
+        question: "We ______ to the gym last Saturday because it was closed.",
+        options: ["haven't gone", "don't go", "weren't going", "didn't go"], answer: 3,
+        explanation: "'last Saturday' → thì quá khứ đơn phủ định 'didn't go'." },
+      { id: "T2_Q7", test: 2, qNum: 7, type: "grammar",
+        question: "Students ______ wear a uniform at this school; it is an official rule.",
+        options: ["should", "must not", "do not have to", "have to"], answer: 3,
+        explanation: "Quy định bắt buộc từ bên ngoài ('official rule') → 'have to'." },
+      { id: "T2_Q8", test: 2, qNum: 8, type: "grammar",
+        question: "The architect ______ of adding a roof garden to the library.",
+        options: ["is thinking", "thinks only", "think", "has think"], answer: 0,
+        explanation: "'think of' mang nghĩa 'đang cân nhắc, dự định' dùng thì hiện tại tiếp diễn → 'is thinking'." },
+      { id: "T2_Q9", test: 2, qNum: 9, type: "grammar",
+        question: "______ around the region can help students understand different cultures.",
+        options: ["To travelling", "Travelling", "Travel", "Travelled"], answer: 1,
+        explanation: "Danh động từ (V-ing) làm chủ ngữ → 'Travelling'." },
+      { id: "T2_Q10", test: 2, qNum: 10, type: "grammar",
+        question: "______ the warning, residents moved to higher ground.",
+        options: ["Heard", "Hearing", "To hear", "Being heard"], answer: 1,
+        explanation: "Phân từ hiện tại mang nghĩa chủ động (Khi nghe cảnh báo...) → 'Hearing'." },
+      { id: "T2_Q11", test: 2, qNum: 11, type: "grammar",
+        question: "A ______ gap often develops when parents and teenagers have different values and expectations.",
+        options: ["generation", "culture", "household", "digital"], answer: 0,
+        explanation: "'generation gap': khoảng cách thế hệ." },
+      { id: "T2_Q12", test: 2, qNum: 12, type: "grammar",
+        question: "Staying up late every night is a harmful ______ that may affect your concentration.",
+        options: ["strength", "organism", "habit", "ingredient"], answer: 2,
+        explanation: "'harmful habit': thói quen có hại." },
+      { id: "T2_Q13", test: 2, qNum: 13, type: "grammar",
+        question: "The tallest ______ in the business district is more than 400 metres high.",
+        options: ["skyscraper", "suburb", "sensor", "footprint"], answer: 0,
+        explanation: "'skyscraper': tòa nhà chọc trời." },
+      { id: "T2_Q14", test: 2, qNum: 14, type: "grammar",
+        question: "A ______ exchange helps young people learn about one another's traditions and values.",
+        options: ["cultural", "qualified", "regionality", "current"], answer: 0,
+        explanation: "'cultural exchange': giao lưu văn hóa." },
+      { id: "T2_Q15", test: 2, qNum: 15, type: "grammar",
+        question: "Carbon dioxide and methane are examples of ______ gases.",
+        options: ["renewable", "energy-efficient", "greenhouse", "single-use"], answer: 2,
+        explanation: "'greenhouse gases': khí nhà kính." },
+      { id: "T2_Q21", test: 2, qNum: 21, type: "arrangement",
+        question: "Reorder the sentences to form a logical conversation.",
+        context: "a. Huy: In my opinion, teamwork is more important because every activity depends on cooperation.\nb. Trang: What is the most important skill for an ASEAN exchange participant?\nc. Trang: I see your point, but how can students cooperate if they cannot communicate clearly?\nd. Huy: That is true. Perhaps teamwork and communication should be ranked together.\ne. Trang: I agree. Both skills are essential in an international group.",
+        options: ["b - e - d - c - a", "b - a - c - d - e", "a - c - d - e - b", "e - d - c - a - b"], answer: 1,
+        explanation: "Thứ tự: Trang hỏi kỹ năng quan trọng nhất (b) → Huy chọn teamwork (a) → Trang phản biện về giao tiếp (c) → Huy đồng ý xếp ngang nhau (d) → Trang tán thành (e)." },
+      { id: "T2_Q22", test: 2, qNum: 22, type: "arrangement",
+        question: "Reorder the sentences to form a logical paragraph.",
+        context: "a. Finally, the council will compare energy use before and after the changes.\nb. The library is beginning a project to reduce its carbon footprint.\nc. Next, sensors will control lighting and air conditioning more efficiently.\nd. First, solar panels will be installed on the roof.\ne. The results will help decide whether the system should be used in other public buildings.",
+        options: ["e - a - c - d - b", "b - d - c - a - e", "d - c - a - e - b", "b - e - a - c - d"], answer: 1,
+        explanation: "Thứ tự trình tự thời gian: Giới thiệu dự án (b) → First (d) → Next (c) → Finally (a) → Kết quả ứng dụng (e)." },
+      { id: "T2_Q23", test: 2, qNum: 23, type: "arrangement",
+        question: "Reorder the sentences to form a logical letter.",
+        context: "Dear Tuan,\na. Although our city is still growing, we have apps that help people find parking when they visit.\nb. My father, who works for the city, says Vietnam shares ideas with other ASEAN countries.\nc. When you come next month, I will show you screens at bus stops that display bus times.\nd. If you are interested, we can visit the center where they explain how smart cities help people.\ne. I am writing about our smart city, which uses solar power for lights.",
+        options: ["c - b - e - a - d", "b - a - e - c - d", "a - b - d -e - c", "e - a - c - b - d"], answer: 3,
+        explanation: "Thứ tự: Nêu lý do viết thư về thành phố thông minh (e) → Ứng dụng tìm chỗ đỗ xe (a) → Màn hình hiển thị giờ xe buýt (c) → Chia sẻ ý tưởng trong ASEAN (b) → Lời mời tham quan trung tâm (d)." },
+      { id: "T2_Q24", test: 2, qNum: 24, type: "cloze", passageId: 2,
+        question: "Choose the option that best fits blank (24).",
+        options: ["although some cities become successful even without careful planning", "because the wrong choice may create problems that are difficult to solve later", "while modern buildings are usually more important than transportation systems", "even if every possible location offers exactly the same advantages"], answer: 1,
+        explanation: "Giải thích lý do chuyên gia phải nghiên cứu kỹ vị trí trước khi xây thành phố." },
+      { id: "T2_Q25", test: 2, qNum: 25, type: "cloze", passageId: 2,
+        question: "Choose the option that best fits blank (25).",
+        options: ["although many people prefer cities that develop naturally over time", "which can meet the needs of different groups of residents", "unless governments decide to rebuild the entire city in the future", "while ignoring the basic needs of local residents"], answer: 1,
+        explanation: "Mệnh đề quan hệ bổ sung ý nghĩa cho 'a balanced community' (đáp ứng nhu cầu các nhóm cư dân khác nhau)." },
+      { id: "T2_Q26", test: 2, qNum: 26, type: "cloze", passageId: 2,
+        question: "Choose the option that best fits blank (26).",
+        options: ["making it easier to replace green spaces with more roads and large buildings", "even though green spaces are no longer necessary in modern cities", "helping to preserve biodiversity and improve the urban environment", "although future cities will depend only on advanced technology"], answer: 2,
+        explanation: "Cụm phân từ chỉ kết quả tích cực của việc bảo vệ khu vực tự nhiên." },
+      { id: "T2_Q27", test: 2, qNum: 27, type: "cloze", passageId: 2,
+        question: "Choose the option that best fits blank (27).",
+        options: ["governments can easily solve every problem by building taller buildings", "cities may face traffic, pollution and overcrowding much sooner than expected", "people will stop moving to large cities in the coming years", "transportation systems become less important than housing projects"], answer: 1,
+        explanation: "Hậu quả của việc thiếu quy hoạch dài hạn: ùn tắc, ô nhiễm và quá tải dân số." },
+      { id: "T2_Q28", test: 2, qNum: 28, type: "cloze", passageId: 2,
+        question: "Choose the option that best fits blank (28).",
+        options: ["unless every city follows exactly the same model of development", "because technology alone can solve every urban problem", "although modern cities no longer need traditional public spaces", "where development is carefully planned to meet both human and environmental needs"], answer: 3,
+        explanation: "Mệnh đề trạng ngữ chỉ nơi chốn bổ nghĩa cho 'places'." },
+      { id: "T2_Q41", test: 2, qNum: 41, type: "writing",
+        question: "Rewrite the following sentence without changing its meaning:\nI have never cooked such a nutritious meal before.",
+        hint: "Gợi ý bắt đầu bằng: This is the most ...",
+        answers: ["This is the most nutritious meal I have ever cooked.", "This is the most nutritious meal I have cooked."],
+        displayAnswer: "This is the most nutritious meal I have ever cooked.",
+        explanation: "So sánh nhất với hiện tại hoàn thành: This is the most + adj + N + S + have/has + (ever) + V3/ed." },
+      { id: "T2_Q42", test: 2, qNum: 42, type: "writing",
+        question: "Rewrite the following sentence without changing its meaning:\nIt is necessary for all students to switch off their phones during the discussion.",
+        hint: "Gợi ý bắt đầu bằng: All students ...",
+        answers: ["All students have to switch off their phones during the discussion.", "All students must switch off their phones during the discussion."],
+        displayAnswer: "All students have to switch off their phones during the discussion.",
+        explanation: "It is necessary for sb to V = S + have to / must + V." },
+      { id: "T2_Q43", test: 2, qNum: 43, type: "writing",
+        question: "Rewrite the following sentence using a gerund as the subject:\nIt is convenient for students to submit applications online.",
+        hint: "Dùng danh động từ (V-ing) làm chủ ngữ.",
+        answers: ["Submitting applications online is convenient for students."],
+        displayAnswer: "Submitting applications online is convenient for students.",
+        explanation: "Đưa cụm 'Submitting applications online' lên đầu câu làm chủ ngữ." },
+      { id: "T2_Q44", test: 2, qNum: 44, type: "writing",
+        question: "Rewrite the following sentence using participle clauses:\nThe students were encouraged by their teachers, so they felt more confident.",
+        hint: "Dùng mệnh đề phân từ quá khứ.",
+        answers: ["Encouraged by their teachers, the students felt more confident."],
+        displayAnswer: "Encouraged by their teachers, the students felt more confident.",
+        explanation: "Rút gọn mệnh đề bị động dùng quá khứ phân từ 'Encouraged by their teachers...'." },
+      { id: "T2_Q45", test: 2, qNum: 45, type: "writing",
+        question: "Rewrite the following sentence using participle clauses:\nSince we watch the news every day, we know what's going on in the world.",
+        hint: "Dùng mệnh đề phân từ hiện tại.",
+        answers: ["Watching the news every day, we know what's going on in the world."],
+        displayAnswer: "Watching the news every day, we know what's going on in the world.",
+        explanation: "Rút gọn mệnh đề nguyên nhân chủ động dùng phân từ hiện tại 'Watching the news every day...'." },
+
+      // ==================== PRACTICE TEST 3 (23 CÂU) ====================
+      { id: "T3_Q6", test: 3, qNum: 6, type: "grammar",
+        question: "Since the city authority upgraded the public transport system last year, traffic jams during rush hour ______ significantly.",
+        options: ["decreased", "have decreased", "decrease", "were decreasing"], answer: 1,
+        explanation: "Cấu trúc 'Since + S + V(quá khứ đơn), S + have/has + V3/ed' → 'have decreased'." },
+      { id: "T3_Q7", test: 3, qNum: 7, type: "grammar",
+        question: "To build a sustainable community, every city dweller ______ take responsibility for reducing their daily carbon footprint.",
+        options: ["must", "have to", "shouldn't", "doesn't have to"], answer: 0,
+        explanation: "Chủ ngữ số ít 'every city dweller' đi với 'must' (không dùng 'have to' vì chưa chia số ít)." },
+      { id: "T3_Q8", test: 3, qNum: 8, type: "grammar",
+        question: "Look at how smoothly the smart sensors are working; this new urban centre ______ more liveable than ever before.",
+        options: ["is appearing", "appeared", "appears", "has appeared"], answer: 2,
+        explanation: "'appear' là động từ nối (linking verb) mang nghĩa 'trông có vẻ, dường như' nên không chia tiếp diễn → 'appears'." },
+      { id: "T3_Q9", test: 3, qNum: 9, type: "grammar",
+        question: "______ in regional youth forums is an eye-opening experience that helps students improve their leadership skills.",
+        options: ["Volunteer", "Volunteered", "Volunteering", "To volunteering"], answer: 2,
+        explanation: "Danh động từ (V-ing) làm chủ ngữ → 'Volunteering'." },
+      { id: "T3_Q10", test: 3, qNum: 10, type: "grammar",
+        question: "______ with eco-friendly materials and roof gardens, the new high-rise buildings help reduce urban heat effectively.",
+        options: ["Designing", "Designed", "Having designed", "To design"], answer: 1,
+        explanation: "Mệnh đề phân từ quá khứ mang nghĩa bị động (Được thiết kế với vật liệu thân thiện môi trường...) → 'Designed'." },
+      { id: "T3_Q11", test: 3, qNum: 11, type: "grammar",
+        question: "Having access to green spaces and safe cycle paths greatly improves the overall ______ of urban inhabitants.",
+        options: ["quality of life", "cultural exchange", "current issue", "rush hour"], answer: 0,
+        explanation: "'quality of life': chất lượng cuộc sống." },
+      { id: "T3_Q12", test: 3, qNum: 12, type: "grammar",
+        question: "Organizing neighborhood clean-up days is a great way to strengthen family bonds and foster a strong ______ among residents.",
+        options: ["carbon footprint", "sense of community", "traffic jam", "urban centre"], answer: 1,
+        explanation: "'sense of community': tinh thần cộng đồng." },
+      { id: "T3_Q13", test: 3, qNum: 13, type: "grammar",
+        question: "Open communication and mutual respect are essential to bridge the ______ between parents and teenagers in modern families.",
+        options: ["generation gap", "urban centre", "cycle path", "carbon footprint"], answer: 0,
+        explanation: "'bridge the generation gap': thu hẹp khoảng cách thế hệ." },
+      { id: "T3_Q14", test: 3, qNum: 14, type: "grammar",
+        question: "To ______ for the ASEAN youth scholarship, applicants must demonstrate strong leadership skills and active community involvement.",
+        options: ["qualify", "operate", "celebrate", "live-stream"], answer: 0,
+        explanation: "'qualify for': đủ điều kiện, đạt tiêu chuẩn cho học bổng." },
+      { id: "T3_Q15", test: 3, qNum: 15, type: "grammar",
+        question: "Switching to ______ energy sources such as solar and wind power is essential to protect the environment and ensure long-term prosperity.",
+        options: ["regional", "eye-opening", "high-rise", "renewable"], answer: 3,
+        explanation: "'renewable energy sources': các nguồn năng lượng tái tạo." },
+      { id: "T3_Q21", test: 3, qNum: 21, type: "arrangement",
+        question: "Indicate the correct arrangement of the sentences to make a meaningful exchange.",
+        context: "a. Linh: That's so convenient. I hope more of those are built around the city.\nb. Linh: Have you seen the new smart bus station downtown?\nc. Nam: Yes! It shows live arrival times and even tells you how crowded the next bus is.\nd. Nam: Me too. It makes taking public transport much easier and faster.",
+        options: ["b - a - c - d", "a - c - d - b", "b - c - a - d", "a - b - c - d"], answer: 2,
+        explanation: "Thứ tự: Linh hỏi thăm trạm xe buýt thông minh (b) → Nam mô tả tính năng (c) → Linh khen tiện lợi (a) → Nam đồng tình (d)." },
+      { id: "T3_Q22", test: 3, qNum: 22, type: "arrangement",
+        question: "Indicate the correct arrangement of the sentences to make a meaningful paragraph.",
+        context: "a. When parents hold traditional views on chores, careers, or freedom, but teens want independence and self-expression, tension naturally arises.\nb. Through empathy, open dialogue, and a willingness to bridge differences, families can transform these challenges into opportunities for closer connection.\nc. Such disagreements can lead to misunderstandings and distance unless both sides listen, respect each other's point of view, and adapt.\nd. Every family experiences a generation gap when parents and children grow up in different cultural eras and hold different beliefs.\ne. Teens, also called digital natives, navigate social media and apps with ease, while many parents-known as digital immigrants-struggle with these tools, creating communication barriers.",
+        options: ["d - c - b - e - a", "d - e - a - c - b", "d - c - a - e - b", "a - c - b - e - d"], answer: 1,
+        explanation: "Thứ tự: Câu chủ đề về khoảng cách thế hệ (d) → Khác biệt công nghệ digital natives/immigrants (e) → Xung đột quan điểm truyền thống và tự do (a) → Hậu quả nếu thiếu lắng nghe (c) → Giải pháp kết nối gia đình (b)." },
+      { id: "T3_Q23", test: 3, qNum: 23, type: "arrangement",
+        question: "Indicate the correct arrangement of the sentences to make a meaningful letter.",
+        context: "Dear ASEAN friends,\nMy name is Nam, and I come from Vietnam.\na. These games not only bring joy but also teach me how to stay focused and work as a team.\nb. I really enjoy playing traditional games like bamboo dancing, stilt walking, and tug of war.\nc. Even though I'm not old enough to join the ASEAN School Games yet, I keep practicing with hope and passion.\nd. One day, I want to represent my country and share the beauty of our culture with friends across Southeast Asia.\nBest regards,\nNam",
+        options: ["a - b - c - d", "c - b - a - d", "c - a - b - d", "b - a - c - d"], answer: 3,
+        explanation: "Thứ tự: Sở thích trò chơi dân gian (b) → Lợi ích của các trò chơi này (a) → Kiên trì luyện tập dù chưa đủ tuổi (c) → Ước mơ đại diện quốc gia (d)." },
+      { id: "T3_Q24", test: 3, qNum: 24, type: "cloze", passageId: 3,
+        question: "Choose the option that best fits blank (24).",
+        options: [
+          "that sound perfect when described on paper but faces unexpected difficulties when actually tried in busy urban areas.",
+          "which might look simple in laboratory tests but become extremely complex when introduced to large populations",
+          "who are expected to improve city life significantly despite the difficulties in building and managing them",
+          "which might look exciting in theory but turn out to be much harder to put into practice in real cities"
+        ], answer: 3,
+        explanation: "Mệnh đề quan hệ không xác định bổ nghĩa cho 'these new ideas' (ý tưởng nghe hấp dẫn trên lý thuyết nhưng khó áp dụng thực tế)." },
+      { id: "T3_Q25", test: 3, qNum: 25, type: "cloze", passageId: 3,
+        question: "Choose the option that best fits blank (25).",
+        options: [
+          "all citizens are willing to share their personal information without any concerns",
+          "these systems have completely eliminated all concerns about personal privacy",
+          "local governments no longer need to consider public attitudes towards new technologies",
+          "many people worry these systems could be used to collect too much personal information or limit their freedom without permission"
+        ], answer: 3,
+        explanation: "Sau liên từ 'but' nêu lên nỗi lo ngại của người dân về quyền riêng tư dữ liệu cá nhân." },
+      { id: "T3_Q26", test: 3, qNum: 26, type: "cloze", passageId: 3,
+        question: "Choose the option that best fits blank (26).",
+        options: [
+          "When different specialists focus only on their own technical fields instead of working together toward shared environmental goals",
+          "By combining the knowledge of construction experts with the latest computer analysis tools and eco – friendly design principles",
+          "Through separate efforts led by architects and engineers working independently to solve environmental issues",
+          "If architects continue to prioritize aesthetics over energy efficiency in their building designs"
+        ], answer: 1,
+        explanation: "Phù hợp với câu trước về sự hợp tác giữa kiến trúc sư, chuyên gia công nghệ và kỹ sư môi trường." },
+      { id: "T3_Q27", test: 3, qNum: 27, type: "cloze", passageId: 3,
+        question: "Choose the option that best fits blank (27).",
+        options: [
+          "have already brought noticeable improvements to daily commuting and reduced traffic congestion since early 2024",
+          "already brought noticeable improvements to daily commuting and reduced traffic congestion since early 2024",
+          "are already bringing noticeable improvements to daily commuting and reducing traffic congestion since early 2024",
+          "already bring noticeable improvements to daily commuting and reduce traffic congestion since early 2024"
+        ], answer: 0,
+        explanation: "Dấu hiệu 'since early 2024' → dùng thì hiện tại hoàn thành 'have already brought...'." },
+      { id: "T3_Q28", test: 3, qNum: 28, type: "cloze", passageId: 3,
+        question: "Choose the option that best fits blank (28).",
+        options: [
+          "The development of smart cities has already eliminated all social and environmental problems",
+          "All urban residents now have equal access to the benefits of modern technology",
+          "Cities no longer face difficulties in protecting the personal information of their residents",
+          "However, unequal access to technology and concerns about personal privacy remain serious challenges for future cities"
+        ], answer: 3,
+        explanation: "Câu dẫn nhập đoạn kết nêu hai thách thức lớn nối tiếp bằng 'Solving these problems...'." },
+      { id: "T3_Q41", test: 3, qNum: 41, type: "writing",
+        question: "Rewrite the sentence so that it means the same as the first one:\nShe has never attended an international cultural exchange conference in Southeast Asia before.",
+        hint: "Gợi ý bắt đầu bằng: This is the first time ...",
+        answers: [
+          "This is the first time she has attended an international cultural exchange conference in Southeast Asia.",
+          "This is the first time she has ever attended an international cultural exchange conference in Southeast Asia."
+        ],
+        displayAnswer: "This is the first time she has attended an international cultural exchange conference in Southeast Asia.",
+        explanation: "S + has never + V3/ed + before = This is the first time + S + has (ever) + V3/ed." },
+      { id: "T3_Q42", test: 3, qNum: 42, type: "writing",
+        question: "Rewrite the sentence using the word in brackets:\nParking private vehicles along the pedestrian zone in the city centre is strictly prohibited by local regulations. (mustn't)",
+        hint: "Gợi ý bắt đầu bằng: You ...",
+        answers: [
+          "You mustn't park private vehicles along the pedestrian zone in the city centre.",
+          "You must not park private vehicles along the pedestrian zone in the city centre."
+        ],
+        displayAnswer: "You mustn't park private vehicles along the pedestrian zone in the city centre.",
+        explanation: "be strictly prohibited = mustn't + V(nguyên mẫu)." },
+      { id: "T3_Q43", test: 3, qNum: 43, type: "writing",
+        question: "Rewrite the sentence using a gerund as the subject:\nIt is essential to raise public awareness about the severe impacts of global warming on coastal ecosystems.",
+        hint: "Gợi ý bắt đầu bằng: Raising ...",
+        answers: ["Raising public awareness about the severe impacts of global warming on coastal ecosystems is essential."],
+        displayAnswer: "Raising public awareness about the severe impacts of global warming on coastal ecosystems is essential.",
+        explanation: "Dùng danh động từ 'Raising...' làm chủ ngữ." },
+      { id: "T3_Q44", test: 3, qNum: 44, type: "writing",
+        question: "Rewrite the sentence using a participle clause:\nBecause local authorities recognized the urgent need to reduce carbon emissions, they decided to expand the electric bus network across the city.",
+        hint: "Gợi ý bắt đầu bằng: Recognizing ...",
+        answers: ["Recognizing the urgent need to reduce carbon emissions, local authorities decided to expand the electric bus network across the city."],
+        displayAnswer: "Recognizing the urgent need to reduce carbon emissions, local authorities decided to expand the electric bus network across the city.",
+        explanation: "Rút gọn mệnh đề nguyên nhân chủ động bằng phân từ hiện tại 'Recognizing...'." },
+      { id: "T3_Q45", test: 3, qNum: 45, type: "writing",
+        question: "Rewrite the sentence using a participle clause:\nSince the ancient temples were severely damaged by extreme weather events over the past decade, they require immediate restoration by conservation experts.",
+        hint: "Gợi ý bắt đầu bằng: Severely damaged ...",
+        answers: ["Severely damaged by extreme weather events over the past decade, the ancient temples require immediate restoration by conservation experts."],
+        displayAnswer: "Severely damaged by extreme weather events over the past decade, the ancient temples require immediate restoration by conservation experts.",
+        explanation: "Rút gọn mệnh đề nguyên nhân bị động bằng phân từ quá khứ 'Severely damaged...'." },
+
+      // ==================== PRACTICE TEST 4 (23 CÂU) ====================
+      { id: "T4_Q6", test: 4, qNum: 6, type: "grammar",
+        question: "My sister ______ in London since she ______ from university in 2020.",
+        options: ["lived / graduated", "has lived / graduated", "has lived / has graduated", "lived / has graduated"], answer: 1,
+        explanation: "Mệnh đề chính chia hiện tại hoàn thành ('has lived'), mệnh đề sau 'since' có mốc 'in 2020' chia quá khứ đơn ('graduated')." },
+      { id: "T4_Q7", test: 4, qNum: 7, type: "grammar",
+        question: "You ______ bring your own laptop to the workshop; the company will provide one for every participant.",
+        options: ["mustn't", "shouldn't", "don't have to", "must"], answer: 2,
+        explanation: "Không cần thiết phải mang theo vì công ty đã chuẩn bị sẵn → 'don't have to'." },
+      { id: "T4_Q8", test: 4, qNum: 8, type: "grammar",
+        question: "The chef ______ the soup right now to see if it ______ salty enough.",
+        options: ["tastes / is tasting", "is tasting / tastes", "tastes / tastes", "is tasting / is tasting"], answer: 1,
+        explanation: "Vế 1 chỉ hành động đang nếm thử ('is tasting'), vế 2 chỉ trạng thái có vị mặn ('tastes')." },
+      { id: "T4_Q9", test: 4, qNum: 9, type: "grammar",
+        question: "______ a foreign language requires patience, and I really enjoy ______ new vocabulary every morning.",
+        options: ["Learn / learning", "Learning / to learn", "Learning / learning", "Learn / to learn"], answer: 2,
+        explanation: "Chủ ngữ dùng danh động từ 'Learning', sau 'enjoy + V-ing' dùng 'learning'." },
+      { id: "T4_Q10", test: 4, qNum: 10, type: "grammar",
+        question: "______ in 1920, the old theater is now one of the most famous landmarks in the city.",
+        options: ["Building", "Built", "Having built", "To build"], answer: 1,
+        explanation: "Mệnh đề phân từ quá khứ mang nghĩa bị động (Được xây dựng vào năm 1920...) → 'Built'." },
+      { id: "T4_Q11", test: 4, qNum: 11, type: "grammar",
+        question: "You shouldn't take ______ without a doctor's advice, even if you feel sick.",
+        options: ["labels", "squats", "antibiotics", "viruses"], answer: 2,
+        explanation: "'antibiotics': thuốc kháng sinh." },
+      { id: "T4_Q12", test: 4, qNum: 12, type: "grammar",
+        question: "Educational games can help bridge the ______ between children, parents and grandparents.",
+        options: ["generation gap", "nuclear family", "extended family", "common behaviour"], answer: 0,
+        explanation: "'bridge the generation gap': thu hẹp khoảng cách thế hệ." },
+      { id: "T4_Q13", test: 4, qNum: 13, type: "grammar",
+        question: "Urban designers focus on making neighborhoods ______ for families and workers alike.",
+        options: ["flexible", "livable", "temporary", "limited"], answer: 1,
+        explanation: "'livable': đáng sống." },
+      { id: "T4_Q14", test: 4, qNum: 14, type: "grammar",
+        question: "She was chosen to ______ Vietnam at the ASEAN Youth Meeting.",
+        options: ["show", "represent", "refer", "vote"], answer: 1,
+        explanation: "'represent': đại diện cho quốc gia." },
+      { id: "T4_Q15", test: 4, qNum: 15, type: "grammar",
+        question: "If the polar ice melts too fast, it could ______ trapped methane, accelerating global warming.",
+        options: ["escape", "release", "join", "restore"], answer: 1,
+        explanation: "'release': giải phóng khí metan bị giữ lại trong băng." },
+      { id: "T4_Q21", test: 4, qNum: 21, type: "arrangement",
+        question: "Indicate the best arrangement of utterances to make a meaningful exchange.",
+        context: "a. Nam: That's great! What kind of exercises do you usually do?\nb. Minh: I've started working out at the gym three times a week and eating more vegetables.\nc. Nam: You look really fit and energetic lately, Minh! Have you been doing something new?\nd. Nam: I should definitely try that too. I've been sitting at my desk all day.\ne. Minh: Mostly weight training and a 30-minute jog on the treadmill.",
+        options: ["c - b - a - e - d", "c - e - a - b - d", "a - b - c - e - d", "c - b - d - e - a"], answer: 0,
+        explanation: "Thứ tự: Nam khen Minh dạo này khỏe khoắn (c) → Minh kể việc tập gym và ăn rau (b) → Nam hỏi chi tiết bài tập (a) → Minh trả lời tập tạ và chạy bộ (e) → Nam muốn thử theo (d)." },
+      { id: "T4_Q22", test: 4, qNum: 22, type: "arrangement",
+        question: "Indicate the best arrangement of sentences to make a meaningful letter.",
+        context: "Dear Alex,\na. Furthermore, the exhibition showed how rooftop gardens and solar panels will make skyscrapers completely eco-friendly.\nb. I'm writing to tell you about an amazing exhibition on \"Cities of the Future\" that I visited yesterday.\nc. What impressed me most was the smart transport system, where driverless electric buses communicate with traffic lights to prevent congestion.\nd. I really hope our city will adopt some of these green technologies soon so we can enjoy a cleaner environment.\ne. It gave me a completely new perspective on how technology can improve urban life.\nBest wishes, Lan",
+        options: ["b - c - a - e - d", "b - e - c - a - d", "e - b - c - a - d", "b - e - a - c - d"], answer: 1,
+        explanation: "Thứ tự: Lý do viết thư về triển lãm (b) → Cảm nhận tổng quát (e) → Điểm ấn tượng nhất về giao thông thông minh (c) → Thêm ý về vườn trên mái và pin mặt trời (a) → Hy vọng áp dụng cho thành phố (d)." },
+      { id: "T4_Q23", test: 4, qNum: 23, type: "arrangement",
+        question: "Indicate the best arrangement of sentences to make a meaningful text.",
+        context: "a. As a result, polar ice caps are melting at an alarming rate, causing sea levels to rise and threatening coastal communities.\nb. To combat this crisis, both governments and individuals must transition to renewable energy and reduce daily carbon emissions.\nc. Global warming has become one of the most pressing environmental challenges of the twenty-first century.\nd. Primarily, it is driven by the excessive burning of fossil fuels, which releases massive amounts of heat-trapping gases into the atmosphere.\ne. Therefore, taking immediate and collective action today is the only way to protect our planet for future generations.",
+        options: ["c - d - a - b - e", "c - a - d - b - e", "d - c - a - b - e", "c - d - b - a - e"], answer: 0,
+        explanation: "Thứ tự: Nêu vấn đề nóng lên toàn cầu (c) → Nguyên nhân đốt nhiên liệu hóa thạch (d) → Hậu quả tan băng, dâng nước biển (a) → Giải pháp chuyển đổi năng lượng (b) → Kết luận kêu gọi hành động ngay (e)." },
+      { id: "T4_Q24", test: 4, qNum: 24, type: "cloze", passageId: 4,
+        question: "Choose the option that best fits blank (24).",
+        options: [
+          "the amount of greenhouse gases in the atmosphere has increased rapidly",
+          "increasing the amount of greenhouse gases in the atmosphere rapidly",
+          "that has rapidly increased the amount of greenhouse gases in the atmosphere",
+          "so the amount of greenhouse gases in the atmosphere has increased rapidly"
+        ], answer: 0,
+        explanation: "Sau mệnh đề nguyên nhân 'Because...', cần một mệnh đề chính đầy đủ chủ vị (không dùng 'so')." },
+      { id: "T4_Q25", test: 4, qNum: 25, type: "cloze", passageId: 4,
+        question: "Choose the option that best fits blank (25).",
+        options: [
+          "that destroys the Earth's natural ability to absorb carbon dioxide",
+          "where destroys the Earth's natural ability to absorb carbon dioxide",
+          "which destroys the Earth's natural ability to absorb carbon dioxide",
+          "it destroys the Earth's natural ability to absorb carbon dioxide"
+        ], answer: 2,
+        explanation: "Mệnh đề quan hệ không xác định sau dấu phẩy thay thế cho 'deforestation' → dùng 'which'." },
+      { id: "T4_Q26", test: 4, qNum: 26, type: "cloze", passageId: 4,
+        question: "Choose the option that best fits blank (26).",
+        options: [
+          "caused sea levels to rise and threatened low-lying coastal cities",
+          "causing sea levels to rise and threatening low-lying coastal cities",
+          "which caused sea levels to rise and threatening low-lying coastal cities",
+          "to cause sea levels to rise and threaten low-lying coastal cities"
+        ], answer: 1,
+        explanation: "Cụm phân từ hiện tại chỉ kết quả nối tiếp nhau (song song 'causing... and threatening...')." },
+      { id: "T4_Q27", test: 4, qNum: 27, type: "cloze", passageId: 4,
+        question: "Choose the option that best fits blank (27).",
+        options: [
+          "Therefore, ordinary citizens do not need to change their lifestyles if governments take action",
+          "In contrast, renewable energy is too expensive to replace coal or oil in the near future",
+          "However, individuals also play a crucial role in protecting the environment through their daily choices",
+          "As a result, plastic waste has completely disappeared from most major cities around the world"
+        ], answer: 2,
+        explanation: "Chuyển ý từ hành động của chính phủ sang vai trò thiết yếu của từng cá nhân." },
+      { id: "T4_Q28", test: 4, qNum: 28, type: "cloze", passageId: 4,
+        question: "Choose the option that best fits blank (28).",
+        options: [
+          "Unless we stop using renewable energy immediately, the Earth's temperature will continue to rise",
+          "Although environmental problems are serious, future generations will easily solve them without our help",
+          "Because global warming is a natural cycle, human efforts have no real impact on the climate",
+          "By working together and taking responsible action today, we can build a cleaner and more sustainable planet for future generations"
+        ], answer: 3,
+        explanation: "Câu kết mang thông điệp tích cực kêu gọi chung tay hành động vì tương lai bền vững." },
+      { id: "T4_Q41", test: 4, qNum: 41, type: "writing",
+        question: "Rewrite the sentence without changing its meaning:\nShe has never attended an ASEAN Youth Summit before.",
+        hint: "Gợi ý bắt đầu bằng: This is the first time ...",
+        answers: ["This is the first time she has attended an ASEAN Youth Summit.", "This is the first time she has ever attended an ASEAN Youth Summit."],
+        displayAnswer: "This is the first time she has attended an ASEAN Youth Summit.",
+        explanation: "Cấu trúc 'This is the first time + S + has (ever) + V3/ed'." },
+      { id: "T4_Q42", test: 4, qNum: 42, type: "writing",
+        question: "Rewrite the sentence using the word in brackets:\nIf I were you, I would cut down on fast food to stay healthy. (should)",
+        hint: "Gợi ý bắt đầu bằng: You ...",
+        answers: ["You should cut down on fast food to stay healthy."],
+        displayAnswer: "You should cut down on fast food to stay healthy.",
+        explanation: "Câu lời khuyên 'If I were you, I would + V' = 'You should + V'." },
+      { id: "T4_Q43", test: 4, qNum: 43, type: "writing",
+        question: "Rewrite the sentence using a gerund as the subject:\nIt is necessary to reduce our daily carbon footprint.",
+        hint: "Dùng danh động từ làm chủ ngữ.",
+        answers: ["Reducing our daily carbon footprint is necessary."],
+        displayAnswer: "Reducing our daily carbon footprint is necessary.",
+        explanation: "Chuyển 'to reduce...' thành danh động từ 'Reducing...' làm chủ ngữ." },
+      { id: "T4_Q44", test: 4, qNum: 44, type: "writing",
+        question: "Rewrite the sentence using a participle clause:\nBecause Minh lives far from the city center, he has to commute by electric bus every day.",
+        hint: "Dùng mệnh đề phân từ hiện tại.",
+        answers: ["Living far from the city center, Minh has to commute by electric bus every day."],
+        displayAnswer: "Living far from the city center, Minh has to commute by electric bus every day.",
+        explanation: "Rút gọn mệnh đề nguyên nhân chủ động thành 'Living far from the city center...'." },
+      { id: "T4_Q45", test: 4, qNum: 45, type: "writing",
+        question: "Rewrite the sentence using a participle clause:\nThe new urban area was designed with eco-friendly materials, so it attracts many young families.",
+        hint: "Dùng mệnh đề phân từ quá khứ.",
+        answers: ["Designed with eco-friendly materials, the new urban area attracts many young families."],
+        displayAnswer: "Designed with eco-friendly materials, the new urban area attracts many young families.",
+        explanation: "Rút gọn mệnh đề bị động thành 'Designed with eco-friendly materials...'." },
+
+      // ==================== PRACTICE TEST 5 (23 CÂU) ====================
+      { id: "T5_Q6", test: 5, qNum: 6, type: "grammar",
+        question: "I ______ him since we ______ high school ten years ago.",
+        options: ["haven't seen - left", "have seen - left", "saw - left", "didn't seen - left"], answer: 0,
+        explanation: "Cấu trúc 'S + haven't/hasn't + V3/ed + since + S + V(quá khứ đơn)' → 'haven't seen - left'." },
+      { id: "T5_Q7", test: 5, qNum: 7, type: "grammar",
+        question: "According to school regulations, all students ______ wear the school uniform.",
+        options: ["should", "have to", "ought to", "mustn't"], answer: 1,
+        explanation: "Nội quy bắt buộc của trường ('According to school regulations') → 'have to'." },
+      { id: "T5_Q8", test: 5, qNum: 8, type: "grammar",
+        question: "The chef ______ the soup now before serving it to visitors at the exhibition.",
+        options: ["tastes", "tastes like", "is tasting", "is tasted"], answer: 2,
+        explanation: "Hành động đang nếm thử món súp ngay lúc này ('now') → 'is tasting'." },
+      { id: "T5_Q9", test: 5, qNum: 9, type: "grammar",
+        question: "I have decided to stop ______ in the evenings so that I can save some money for my holidays.",
+        options: ["to go out", "going to out", "going out", "go out"], answer: 2,
+        explanation: "'stop + V-ing': dừng hẳn việc đi chơi buổi tối → 'going out'." },
+      { id: "T5_Q10", test: 5, qNum: 10, type: "grammar",
+        question: "______ by the sun, the driver didn't see the stop sign.",
+        options: ["Blinded", "Blinding", "Having blinded", "To blind"], answer: 0,
+        explanation: "Mệnh đề phân từ quá khứ mang nghĩa bị động (Bị ánh nắng làm chói mắt...) → 'Blinded'." },
+      { id: "T5_Q11", test: 5, qNum: 11, type: "grammar",
+        question: "You should eat a ______ diet if you want to stay healthy and avoid illness.",
+        options: ["balanced", "balance", "to balance", "balancing"], answer: 0,
+        explanation: "Cụm từ cố định 'a balanced diet': chế độ ăn uống cân bằng." },
+      { id: "T5_Q12", test: 5, qNum: 12, type: "grammar",
+        question: "Different generations have different ______, especially in how they handle pressure.",
+        options: ["characteristic", "characteristics", "characterize", "characteristically"], answer: 1,
+        explanation: "Sau tính từ 'different' dùng danh từ đếm được số nhiều 'characteristics' (những đặc điểm)." },
+      { id: "T5_Q13", test: 5, qNum: 13, type: "grammar",
+        question: "Taking public transport daily is one way to reduce your ______.",
+        options: ["carbon footprint", "greenhouse gas", "city budget", "energy system"], answer: 0,
+        explanation: "'carbon footprint': dấu chân carbon (lượng khí thải carbon cá nhân)." },
+      { id: "T5_Q14", test: 5, qNum: 14, type: "grammar",
+        question: "Schools in Vietnam organize events to ______ awareness of climate change among students.",
+        options: ["lift", "raise", "rise", "make"], answer: 1,
+        explanation: "Cụm cố định 'raise awareness of': nâng cao nhận thức về..." },
+      { id: "T5_Q15", test: 5, qNum: 15, type: "grammar",
+        question: "Burning trash at a ______ can release harmful soot and pollutants into the air.",
+        options: ["deforested", "landfill", "recycling", "farm"], answer: 1,
+        explanation: "'landfill': bãi chôn lấp rác thải." },
+      { id: "T5_Q21", test: 5, qNum: 21, type: "arrangement",
+        question: "Indicate the best arrangement of utterances to make a meaningful exchange.",
+        context: "a. Liam: Do you take regular breaks or use a blue light filter?\nb. Emma: I have been getting headaches after studying on my screen for hours lately.\nc. Emma: Not really. I usually keep working until late at night.\nd. Liam: You should cut down on screen time and try a short exercise session on a treadmill.\ne. Emma: That makes sense. I will try to change my study routine.",
+        options: ["b - a - c - d - e", "c - a - b - d - e", "e - d - b - a - c", "b - d - e - a - c"], answer: 0,
+        explanation: "Thứ tự: Emma than đau đầu do nhìn màn hình nhiều (b) → Liam hỏi thói quen nghỉ ngơi (a) → Emma trả lời làm việc tới khuya (c) → Liam khuyên giảm thời gian màn hình và tập thể dục (d) → Emma đồng ý thay đổi (e)." },
+      { id: "T5_Q22", test: 5, qNum: 22, type: "arrangement",
+        question: "Indicate the best arrangement of sentences to make a meaningful letter.",
+        context: "Dear Sir or Madam,\na. I heard about this opportunity through your website and was immediately interested.\nb. I have already filled in the online application form and sent it in as requested. I am available for an interview on Saturday afternoon or any weekday after 5 PM.\nc. I am writing to apply for a volunteer position at Sunshine Community Center.\nd. If my application is successful, I can start immediately. I look forward to hearing from you.\ne. Currently, all my Sunday afternoons are free, and I will be able to help at the center if I am chosen.\nYours faithfully,\nPham Khanh Minh",
+        options: ["c - e - a - d - b", "c - b - e - a - d", "d - e - b - a - c", "c - a - e - b - d"], answer: 3,
+        explanation: "Thứ tự thư xin tình nguyện: Mục đích ứng tuyển (c) → Biết tin qua website (a) → Thời gian rảnh chiều Chủ nhật (e) → Đã gửi đơn và lịch phỏng vấn (b) → Sẵn sàng bắt đầu ngay và mong phản hồi (d)." },
+      { id: "T5_Q23", test: 5, qNum: 23, type: "arrangement",
+        question: "Indicate the best arrangement of sentences to make a meaningful text.",
+        context: "a. To live independently, they need essential life skills, such as cooking, which is a great way to save money and maintain a healthy diet.\nb. If young people don't develop these independent living skills, they may struggle with daily responsibilities and find it difficult to manage life on their own.\nc. Time management is also crucial, and modern technology, like smartphones, makes it easier to plan tasks and stay organized.\nd. Living away from home can be challenging for many young people, especially when they leave for university or work.\ne. Managing money is another important skill, as setting a budget and opening a savings account can help cover essential expenses.",
+        options: ["d - c - a - b - e", "d - e - a - c - b", "d - b - e - a - c", "d - a - e - c - b"], answer: 3,
+        explanation: "Thứ tự: Thử thách sống xa nhà (d) → Kỹ năng nấu ăn (a) → Kỹ năng quản lý tiền bạc 'another important skill' (e) → Kỹ năng quản lý thời gian 'also crucial' (c) → Hậu quả nếu thiếu kỹ năng sống tự lập (b)." },
+      { id: "T5_Q24", test: 5, qNum: 24, type: "cloze", passageId: 5,
+        question: "Choose the option that best fits blank (24).",
+        options: [
+          "because traditional meals are no longer available in most places",
+          "which are quick and convenient but are not always the healthiest choice",
+          "so people no longer care about healthy cooking",
+          "although vegetables are becoming less popular than before"
+        ], answer: 1,
+        explanation: "Mệnh đề quan hệ không xác định bổ sung thông tin cho 'fast foods' (nhanh và tiện lợi nhưng không phải lúc nào cũng tốt cho sức khỏe)." },
+      { id: "T5_Q25", test: 5, qNum: 25, type: "cloze", passageId: 5,
+        question: "Choose the option that best fits blank (25).",
+        options: [
+          "because eating only vegetables is enough for good health",
+          "and avoiding meat is the best way to stay healthy",
+          "although everyone should stop eating fast food completely",
+          "but about choosing different foods in the right amounts"
+        ], answer: 3,
+        explanation: "Cấu trúc tương phản 'not about A, but about B' (không phải kiêng mọi món yêu thích mà là chọn đa dạng thực phẩm với lượng hợp lý)." },
+      { id: "T5_Q26", test: 5, qNum: 26, type: "cloze", passageId: 5,
+        question: "Choose the option that best fits blank (26).",
+        options: [
+          "making it easier to reduce fat, sugar and salt in everyday meals",
+          "because restaurants always prepare healthier food than families",
+          "although cooking at home has become less popular today",
+          "so home-cooked meals are usually more expensive"
+        ], answer: 0,
+        explanation: "Cụm phân từ chỉ kết quả của việc tự kiểm soát nguyên liệu khi nấu tại nhà." },
+      { id: "T5_Q27", test: 5, qNum: 27, type: "cloze", passageId: 5,
+        question: "Choose the option that best fits blank (27).",
+        options: [
+          "fewer people will understand the value of healthy food",
+          "healthy cooking will completely replace fast food",
+          "it becomes easier for people to build healthier eating habits",
+          "traditional cuisine will disappear from modern life"
+        ], answer: 2,
+        explanation: "Kết quả logic khi các bữa ăn lành mạnh ngày càng phổ biến hơn." },
+      { id: "T5_Q28", test: 5, qNum: 28, type: "cloze", passageId: 5,
+        question: "Choose the option that best fits blank (28).",
+        options: [
+          "everyone should avoid eating outside forever",
+          "people can improve their health step by step without making big changes",
+          "fast food will become the healthiest choice",
+          "healthy food is only important for older people"
+        ], answer: 1,
+        explanation: "Câu kết tóm lược thông điệp cải thiện sức khỏe từng bước qua thói quen ăn uống cân bằng." },
+      { id: "T5_Q41", test: 5, qNum: 41, type: "writing",
+        question: "Rewrite the sentence without changing its original meaning:\nI haven't joined an English club before.",
+        hint: "Gợi ý bắt đầu bằng: This is the first time ...",
+        answers: ["This is the first time I have joined an English club.", "This is the first time I have ever joined an English club."],
+        displayAnswer: "This is the first time I have joined an English club.",
+        explanation: "S + haven't + V3/ed + before = This is the first time + S + have (ever) + V3/ed." },
+      { id: "T5_Q42", test: 5, qNum: 42, type: "writing",
+        question: "Rewrite the sentence without changing its original meaning:\nIt is unnecessary to bring your cell phone with you. (have to)",
+        hint: "Gợi ý bắt đầu bằng: You don't ...",
+        answers: ["You don't have to bring your cell phone with you.", "You do not have to bring your cell phone with you."],
+        displayAnswer: "You don't have to bring your cell phone with you.",
+        explanation: "It is unnecessary to V = S + don't/doesn't have to + V." },
+      { id: "T5_Q43", test: 5, qNum: 43, type: "writing",
+        question: "Rewrite the sentence using a gerund as the subject:\nIt is healthier to walk to school than to go by motorbike.",
+        hint: "Dùng danh động từ làm chủ ngữ.",
+        answers: ["Walking to school is healthier than going by motorbike."],
+        displayAnswer: "Walking to school is healthier than going by motorbike.",
+        explanation: "Chuyển 'to walk to school' thành 'Walking to school' làm chủ ngữ (và 'going by motorbike' song song)." },
+      { id: "T5_Q44", test: 5, qNum: 44, type: "writing",
+        question: "Rewrite the sentence using a present participle clause:\nMy father was a firefighter, so he understood the dangers of open waste burning.",
+        hint: "Dùng mệnh đề phân từ hiện tại.",
+        answers: ["Being a firefighter, my father understood the dangers of open waste burning."],
+        displayAnswer: "Being a firefighter, my father understood the dangers of open waste burning.",
+        explanation: "Rút gọn mệnh đề nguyên nhân đồng chủ ngữ dùng 'Being a firefighter...'." },
+      { id: "T5_Q45", test: 5, qNum: 45, type: "writing",
+        question: "Rewrite the sentence using a past participle clause:\nMany wild animals were frightened by the forest fires, so they ran away or hid under the rocks.",
+        hint: "Dùng mệnh đề phân từ quá khứ.",
+        answers: ["Frightened by the forest fires, many wild animals ran away or hid under the rocks."],
+        displayAnswer: "Frightened by the forest fires, many wild animals ran away or hid under the rocks.",
+        explanation: "Rút gọn mệnh đề bị động đồng chủ ngữ dùng quá khứ phân từ 'Frightened by the forest fires...'." }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let currentMode = "practice"; // 'practice' | 'exam'
+    let practiceState = {}; // { [id]: { userAns: number|string, checked: boolean, isCorrect: boolean } }
+
+    let examQuestions = [];
+    let examState = {}; // { [id]: { userAns: number|string } }
+    let examSubmitted = false;
+    let examTimerId = null;
+    let examSecondsLeft = 45 * 60;
+
+    // Load saved practice progress if available
+    try {
+      const saved = localStorage.getItem("eng11_hk1_practice_v2");
+      if (saved) practiceState = JSON.parse(saved);
+    } catch (e) {}
+
+    function savePractice() {
+      try {
+        localStorage.setItem("eng11_hk1_practice_v2", JSON.stringify(practiceState));
+      } catch (e) {}
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.!?,;:]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function checkWritingAnswer(q, userVal) {
+      const normUser = normalizeText(userVal);
+      if (!normUser) return false;
+      return q.answers.some(ans => normalizeText(ans) === normUser);
+    }
+
+    function getTypeLabel(type) {
+      if (type === "grammar") return "Grammar & Vocab";
+      if (type === "arrangement") return "Arrangement";
+      if (type === "cloze") return "Cloze Reading";
+      return "Writing (Tự luận)";
+    }
+
+    // =========================================================================
+    // 4. MODE SWITCHING
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById("btn-mode-practice").classList.toggle("active", mode === "practice");
+      document.getElementById("btn-mode-exam").classList.toggle("active", mode === "exam");
+
+      document.getElementById("practice-view").classList.toggle("hidden", mode !== "practice");
+      document.getElementById("exam-view").classList.toggle("hidden", mode !== "exam");
+
+      if (mode === "practice") {
+        renderPractice();
+      }
+    }
+
+    // =========================================================================
+    // 5. PRACTICE MODE RENDERING & INTERACTION
+    // =========================================================================
+    function getFilteredQuestions() {
+      const fTest = document.getElementById("f-test").value;
+      const fType = document.getElementById("f-type").value;
+      const fStatus = document.getElementById("f-status").value;
+
+      return QUESTIONS.filter(q => {
+        if (fTest !== "all" && String(q.test) !== fTest) return false;
+        if (fType !== "all" && q.type !== fType) return false;
+
+        const st = practiceState[q.id];
+        if (fStatus === "unanswered" && st && st.checked) return false;
+        if (fStatus === "correct" && (!st || !st.checked || !st.isCorrect)) return false;
+        if (fStatus === "wrong" && (!st || !st.checked || st.isCorrect)) return false;
+        return true;
+      });
+    }
+
+    function updatePracticeStats() {
+      let done = 0, correct = 0, wrong = 0;
+      QUESTIONS.forEach(q => {
+        const st = practiceState[q.id];
+        if (st && st.checked) {
+          done++;
+          if (st.isCorrect) correct++;
+          else wrong++;
+        }
+      });
+      document.getElementById("p-done").textContent = done;
+      document.getElementById("p-correct").textContent = correct;
+      document.getElementById("p-wrong").textContent = wrong;
+    }
+
+    function renderPractice() {
+      updatePracticeStats();
+      const filtered = getFilteredQuestions();
+      const instant = document.getElementById("instant-check").checked;
+      const listEl = document.getElementById("practice-list");
+      const palEl = document.getElementById("practice-palette");
+      document.getElementById("pal-total").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;padding:32px;color:var(--text-muted);">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>`;
+        palEl.innerHTML = "";
+        return;
+      }
+
+      let html = "";
+      let palHtml = "";
+      let lastShownPassageKey = "";
+
+      filtered.forEach((q, idx) => {
+        const st = practiceState[q.id] || {};
+        const showResult = Boolean(st.checked);
+
+        // Show passage header once per test group in practice mode
+        if (q.type === "cloze" && q.passageId) {
+          const pKey = `T${q.test}_P${q.passageId}`;
+          if (pKey !== lastShownPassageKey) {
+            lastShownPassageKey = pKey;
+            const p = PASSAGES[q.passageId];
+            html += `
+              <div class="passage-box">
+                <div class="passage-title">📖 Bài đọc hiểu điền từ — Practice Test ${q.test}: ${p.title}</div>
+                <div>${p.html}</div>
+              </div>
+            `;
+          }
+        }
+
+        html += buildQuestionCardHTML(q, idx + 1, st, showResult, "practice", instant);
+
+        let palCls = "pal-btn";
+        if (st.checked) palCls += st.isCorrect ? " correct" : " wrong";
+        else if (st.userAns !== undefined && st.userAns !== "") palCls += " done";
+
+        palHtml += `<button class="${palCls}" onclick="scrollToCard('card-${q.id}')">T${q.test}.${q.qNum}</button>`;
+      });
+
+      listEl.innerHTML = html;
+      palEl.innerHTML = palHtml;
+    }
+
+    function buildQuestionCardHTML(q, displayIndex, st, showResult, mode, instant) {
+      const letters = ["A", "B", "C", "D"];
+      let bodyHtml = "";
+
+      if (q.context) {
+        bodyHtml += `<div class="context-box">${escapeHtml(q.context)}</div>`;
+      }
+
+      bodyHtml += `<div class="q-text">${escapeHtml(q.question)}</div>`;
+
+      if (q.type !== "writing") {
+        bodyHtml += `<div class="options-grid">`;
+        q.options.forEach((opt, i) => {
+          let cls = "opt-btn";
+          if (showResult) {
+            if (i === q.answer) cls += " correct";
+            else if (st.userAns === i) cls += " wrong";
+          } else if (st.userAns === i) {
+            cls += " selected";
+          }
+
+          const clickFn = mode === "practice"
+            ? `selectPracticeOption('${q.id}', ${i})`
+            : `selectExamOption('${q.id}', ${i})`;
+
+          const disabledAttr = (mode === "exam" && examSubmitted) ? "disabled" : "";
+
+          bodyHtml += `
+            <button class="${cls}" ${disabledAttr} onclick="${clickFn}">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+
+        if (mode === "practice" && !instant && st.userAns !== undefined && !showResult) {
+          bodyHtml += `
+            <div style="margin-top:10px;">
+              <button class="btn btn-primary" onclick="checkPracticeSingle('${q.id}')">Kiểm tra đáp án</button>
+            </div>
+          `;
+        }
+      } else {
+        // Writing question
+        const val = st.userAns || "";
+        let inputCls = "writing-input";
+        if (showResult) {
+          inputCls += st.isCorrect ? " correct" : " wrong";
+        }
+        const disabledAttr = (mode === "exam" && examSubmitted) ? "disabled" : "";
+        const onInputFn = mode === "practice"
+          ? `onPracticeWritingInput('${q.id}', this.value)`
+          : `onExamWritingInput('${q.id}', this.value)`;
+
+        bodyHtml += `
+          <div class="writing-box">
+            ${q.hint ? `<div><span class="writing-hint">${escapeHtml(q.hint)}</span></div>` : ""}
+            <input type="text" class="${inputCls}" ${disabledAttr}
+              placeholder="Nhập câu trả lời hoàn chỉnh của bạn..."
+              value="${escapeAttr(val)}"
+              oninput="${onInputFn}"
+              onkeydown="if(event.key==='Enter' && '${mode}'==='practice'){ checkPracticeSingle('${q.id}'); }" />
+            ${mode === "practice" ? `
+              <div>
+                <button class="btn btn-primary" onclick="checkPracticeSingle('${q.id}')">Kiểm tra câu viết</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      if (showResult) {
+        const correctText = q.type === "writing"
+          ? q.displayAnswer
+          : `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+        bodyHtml += `
+          <div class="exp-box ${st.isCorrect ? "" : "is-wrong"}">
+            <div class="exp-ans">
+              ${st.isCorrect ? "✓ Chính xác!" : "✕ Chưa chính xác."} Đáp án chuẩn: ${escapeHtml(correctText)}
+            </div>
+            <div><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="card-${q.id}" class="q-card">
+          <div class="q-header">
+            <div class="q-badges">
+              <span class="badge badge-num">Câu ${displayIndex}</span>
+              <span class="badge badge-test">Practice Test ${q.test} • Q${q.qNum}</span>
+              <span class="badge badge-type">${getTypeLabel(q.type)}</span>
+            </div>
+          </div>
+          ${bodyHtml}
+        </article>
+      `;
+    }
+
+    function selectPracticeOption(qId, optIdx) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const instant = document.getElementById("instant-check").checked;
+      practiceState[qId] = {
+        userAns: optIdx,
+        checked: instant,
+        isCorrect: optIdx === q.answer
+      };
+      savePractice();
+      renderPractice();
+    }
+
+    function onPracticeWritingInput(qId, val) {
+      const prev = practiceState[qId] || {};
+      practiceState[qId] = {
+        userAns: val,
+        checked: false,
+        isCorrect: prev.isCorrect || false
+      };
+      savePractice();
+    }
+
+    function checkPracticeSingle(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const st = practiceState[qId] || {};
+      if (q.type === "writing") {
+        const ok = checkWritingAnswer(q, st.userAns || "");
+        practiceState[qId] = {
+          userAns: st.userAns || "",
+          checked: true,
+          isCorrect: ok
+        };
+      } else if (st.userAns !== undefined) {
+        practiceState[qId] = {
+          userAns: st.userAns,
+          checked: true,
+          isCorrect: st.userAns === q.answer
+        };
+      }
+      savePractice();
+      renderPractice();
+    }
+
+    function askResetPractice() {
+      showConfirmModal(
+        "Đặt lại toàn bộ tiến độ ôn tập?",
+        "Tất cả đáp án bạn đã làm ở chế độ Ôn tập 115 câu sẽ bị xóa để làm lại từ đầu.",
+        () => {
+          practiceState = {};
+          savePractice();
+          renderPractice();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 6. MOCK EXAM MODE (23 QUESTIONS - COUNT TOTAL CORRECT ANSWERS)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startExam() {
+      // Pick 10 Grammar, 3 Arrangement, 1 full Cloze passage (5 questions), 5 Writing = 23 questions
+      const grammarPool = shuffleArray(QUESTIONS.filter(q => q.type === "grammar")).slice(0, 10);
+      const arrangePool = shuffleArray(QUESTIONS.filter(q => q.type === "arrangement")).slice(0, 3);
+      const randomTestForCloze = Math.floor(Math.random() * 5) + 1;
+      const clozePool = QUESTIONS.filter(q => q.type === "cloze" && q.test === randomTestForCloze);
+      const writingPool = shuffleArray(QUESTIONS.filter(q => q.type === "writing")).slice(0, 5);
+
+      examQuestions = [...grammarPool, ...arrangePool, ...clozePool, ...writingPool];
+      examState = {};
+      examSubmitted = false;
+      examSecondsLeft = 45 * 60;
+
+      document.getElementById("exam-intro").classList.add("hidden");
+      document.getElementById("exam-active").classList.remove("hidden");
+      document.getElementById("exam-result").classList.add("hidden");
+      document.getElementById("btn-submit-exam").classList.remove("hidden");
+      document.getElementById("btn-restart-exam").classList.add("hidden");
+
+      startExamTimer();
+      renderExam();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startExamTimer() {
+      if (examTimerId) clearInterval(examTimerId);
+      updateTimerDisplay();
+      examTimerId = setInterval(() => {
+        if (examSubmitted) {
+          clearInterval(examTimerId);
+          return;
+        }
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerId);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+      const s = Math.max(0, examSecondsLeft) % 60;
+      document.getElementById("exam-timer").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderExam() {
+      const listEl = document.getElementById("exam-list");
+      const palEl = document.getElementById("exam-palette");
+
+      let doneCount = 0;
+      examQuestions.forEach(q => {
+        const st = examState[q.id];
+        if (st && st.userAns !== undefined && String(st.userAns).trim() !== "") {
+          doneCount++;
+        }
+      });
+      document.getElementById("exam-done-count").textContent = doneCount;
+
+      let html = "";
+      let palHtml = "";
+      let shownClozeHeader = false;
+
+      examQuestions.forEach((q, idx) => {
+        const st = examState[q.id] || {};
+
+        if (q.type === "cloze" && !shownClozeHeader) {
+          shownClozeHeader = true;
+          const p = PASSAGES[q.passageId];
+          html += `
+            <div class="passage-box">
+              <div class="passage-title">📖 Bài đọc hiểu điền từ (Câu ${idx + 1} – ${idx + 5}): ${p.title}</div>
+              <div>${p.html}</div>
+            </div>
+          `;
+        }
+
+        html += buildQuestionCardHTML(q, idx + 1, st, examSubmitted, "exam", false);
+
+        let palCls = "pal-btn";
+        if (examSubmitted) {
+          palCls += st.isCorrect ? " correct" : " wrong";
+        } else if (st.userAns !== undefined && String(st.userAns).trim() !== "") {
+          palCls += " done";
+        }
+
+        palHtml += `<button class="${palCls}" onclick="scrollToCard('card-${q.id}')">${idx + 1}</button>`;
+      });
+
+      listEl.innerHTML = html;
+      palEl.innerHTML = palHtml;
+    }
+
+    function selectExamOption(qId, optIdx) {
+      if (examSubmitted) return;
+      examState[qId] = { userAns: optIdx };
+      renderExam();
+    }
+
+    function onExamWritingInput(qId, val) {
+      if (examSubmitted) return;
+      examState[qId] = { userAns: val };
+      let doneCount = 0;
+      examQuestions.forEach(q => {
+        const st = examState[q.id];
+        if (st && st.userAns !== undefined && String(st.userAns).trim() !== "") doneCount++;
+      });
+      document.getElementById("exam-done-count").textContent = doneCount;
+    }
+
+    function askSubmitExam() {
+      const doneCount = Number(document.getElementById("exam-done-count").textContent);
+      const unanswered = 23 - doneCount;
+      const msg = unanswered > 0
+        ? `Bạn vẫn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài và xem tổng số câu đúng không?`
+        : "Bạn đã hoàn thành cả 23 câu. Xác nhận nộp bài ngay?";
+      showConfirmModal("Nộp bài thi thử", msg, submitExam);
+    }
+
+    function submitExam() {
+      examSubmitted = true;
+      if (examTimerId) clearInterval(examTimerId);
+
+      let totalCorrect = 0;
+      const byType = {
+        grammar: { c: 0, t: 10 },
+        arrangement: { c: 0, t: 3 },
+        cloze: { c: 0, t: 5 },
+        writing: { c: 0, t: 5 }
+      };
+
+      examQuestions.forEach(q => {
+        const st = examState[q.id] || {};
+        let isCorrect = false;
+        if (q.type === "writing") {
+          isCorrect = checkWritingAnswer(q, st.userAns || "");
+        } else {
+          isCorrect = st.userAns === q.answer;
+        }
+        st.isCorrect = isCorrect;
+        examState[q.id] = st;
+
+        if (isCorrect) {
+          totalCorrect++;
+          byType[q.type].c++;
+        }
+      });
+
+      const spent = (45 * 60) - Math.max(0, examSecondsLeft);
+      const m = Math.floor(spent / 60);
+      const s = spent % 60;
+      document.getElementById("res-time").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+      document.getElementById("res-correct").textContent = totalCorrect;
+      document.getElementById("res-percent").textContent = `${Math.round((totalCorrect / 23) * 100)}%`;
+
+      document.getElementById("bd-grammar").textContent = `${byType.grammar.c} / ${byType.grammar.t} câu đúng`;
+      document.getElementById("bd-arrangement").textContent = `${byType.arrangement.c} / ${byType.arrangement.t} câu đúng`;
+      document.getElementById("bd-cloze").textContent = `${byType.cloze.c} / ${byType.cloze.t} câu đúng`;
+      document.getElementById("bd-writing").textContent = `${byType.writing.c} / ${byType.writing.t} câu đúng`;
+
+      document.getElementById("exam-result").classList.remove("hidden");
+      document.getElementById("btn-submit-exam").classList.add("hidden");
+      document.getElementById("btn-restart-exam").classList.remove("hidden");
+
+      renderExam();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. HELPERS & MODALS
+    // =========================================================================
+    function scrollToCard(elId) {
+      closeMobilePalette();
+      const el = document.getElementById(elId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openMobilePalette() {
+      const targetGrid = document.getElementById("mobile-palette-grid");
+      const sourceGrid = currentMode === "practice"
+        ? document.getElementById("practice-palette")
+        : document.getElementById("exam-palette");
+      targetGrid.innerHTML = sourceGrid.innerHTML;
+      document.getElementById("mobile-pal-modal").classList.remove("hidden");
+    }
+
+    function closeMobilePalette() {
+      document.getElementById("mobile-pal-modal").classList.add("hidden");
+    }
+
+    function showConfirmModal(title, msg, onConfirm) {
+      document.getElementById("cm-title").textContent = title;
+      document.getElementById("cm-msg").textContent = msg;
+      const okBtn = document.getElementById("cm-ok");
+      okBtn.onclick = () => {
+        closeConfirmModal();
+        onConfirm();
+      };
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+
+    // Initial render immediately
+    renderPractice();
+  </script>
+</body>
+</html>
